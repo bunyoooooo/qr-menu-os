@@ -18,6 +18,33 @@
     }
     const logoEl = document.getElementById('brandLogo');
     if (logoEl && settings.logo) logoEl.src = settings.logo;
+
+    // Partner logo (& + partnerLogo) right next to brandLogo
+    if (logoEl && logoEl.parentNode) {
+      let sepEl = document.getElementById('partnerSep');
+      let pLogoEl = document.getElementById('partnerLogo');
+      if (!sepEl) {
+        sepEl = document.createElement('span');
+        sepEl.id = 'partnerSep';
+        sepEl.className = 'brand-partner-sep';
+        sepEl.textContent = '&';
+        logoEl.parentNode.insertBefore(sepEl, logoEl.nextSibling);
+      }
+      if (!pLogoEl) {
+        pLogoEl = document.createElement('img');
+        pLogoEl.id = 'partnerLogo';
+        pLogoEl.className = 'brand-partner-logo';
+        pLogoEl.alt = 'Partner';
+        sepEl.parentNode.insertBefore(pLogoEl, sepEl.nextSibling);
+      }
+      const hasPartner = Boolean(settings.partnerLogo && settings.partnerLogo.trim());
+      sepEl.classList.toggle('hidden', !hasPartner);
+      pLogoEl.classList.toggle('hidden', !hasPartner);
+      if (hasPartner) {
+        pLogoEl.src = settings.partnerLogo;
+      }
+    }
+
     const isLockup = settings.logo && settings.logo.indexOf('brand-logo.png') >= 0;
     const nameEl = document.getElementById('brandName');
     if (nameEl) {

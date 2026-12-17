@@ -371,11 +371,18 @@
       '<input id="appDelFee" class="input" type="number" min="0" value="' + Number(s.deliveryFee || 0) + '" placeholder="Цена доставки" />' +
       '<input id="appFreeFrom" class="input" type="number" min="0" value="' + Number(s.freeDeliveryFrom || 0) + '" placeholder="Бесплатно от" />' +
       '</div></div></div>' +
-      '<div class="field"><label>Логотип (ссылка или файл)</label>' +
+      '<div class="field"><label>Логотип проекта (ссылка или файл)</label>' +
       '<div style="display:flex;gap:10px;align-items:center;">' +
-      '<img id="appLogoPreview" src="' + UI.escapeHtml(s.logo || 'assets/logo.svg') + '" style="width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid var(--border);" />' +
-      '<input id="appLogoUrl" class="input" value="' + UI.escapeHtml(s.logo || 'assets/logo.svg') + '" />' +
+      '<img id="appLogoPreview" src="' + UI.escapeHtml(s.logo || 'assets/brand-logo.png') + '" style="width:48px;height:48px;border-radius:12px;object-fit:contain;border:1px solid var(--border);" />' +
+      '<input id="appLogoUrl" class="input" value="' + UI.escapeHtml(s.logo || 'assets/brand-logo.png') + '" />' +
       '<label class="btn btn-secondary btn-sm" style="margin:0;white-space:nowrap;cursor:pointer;">📁 Загрузить<input id="appLogoFile" type="file" accept="image/*" class="hidden" /></label>' +
+      '</div></div>' +
+      '<div class="field"><label>Логотип партнёра (отображается через &amp; рядом с лого)</label>' +
+      '<div style="display:flex;gap:10px;align-items:center;">' +
+      '<img id="appPartnerLogoPreview" src="' + UI.escapeHtml(s.partnerLogo || 'assets/logo.svg') + '" style="width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid var(--border);" />' +
+      '<input id="appPartnerLogoUrl" class="input" placeholder="assets/logo.svg или https://..." value="' + UI.escapeHtml(s.partnerLogo || '') + '" />' +
+      '<label class="btn btn-secondary btn-sm" style="margin:0;white-space:nowrap;cursor:pointer;">📁 Загрузить<input id="appPartnerLogoFile" type="file" accept="image/*" class="hidden" /></label>' +
+      '<button type="button" id="clearPartnerLogoBtn" class="btn btn-secondary btn-sm">✕</button>' +
       '</div></div>' +
       '<button type="submit" class="btn btn-primary" style="justify-self:start;">Сохранить оформление</button>' +
       '</form></div>';
@@ -388,6 +395,19 @@
       document.getElementById('appLogoPreview').src = dataUrl;
     };
 
+    document.getElementById('appPartnerLogoFile').onchange = async function (e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const dataUrl = await resizeImageToDataUrl(f, 240, 240);
+      document.getElementById('appPartnerLogoUrl').value = dataUrl;
+      document.getElementById('appPartnerLogoPreview').src = dataUrl;
+    };
+
+    document.getElementById('clearPartnerLogoBtn').onclick = function () {
+      document.getElementById('appPartnerLogoUrl').value = '';
+      document.getElementById('appPartnerLogoPreview').src = 'assets/logo.svg';
+    };
+
     document.getElementById('appForm').onsubmit = async function (e) {
       e.preventDefault();
       const next = Object.assign({}, Store.getDb().settings, {
@@ -398,7 +418,8 @@
         currency: document.getElementById('appCurrency').value.trim() || 'сум',
         deliveryFee: Number(document.getElementById('appDelFee').value || 0),
         freeDeliveryFrom: Number(document.getElementById('appFreeFrom').value || 0),
-        logo: document.getElementById('appLogoUrl').value.trim() || 'assets/logo.svg'
+        logo: document.getElementById('appLogoUrl').value.trim() || 'assets/brand-logo.png',
+        partnerLogo: document.getElementById('appPartnerLogoUrl').value.trim()
       });
       await Store.saveSection('settings', next);
       UI.showToast(I18n.t('savedToast'), 'success');
@@ -451,7 +472,7 @@
   }
 
   function renderLinksTab(db, root) {
-    const base = window.location.href.replace(/\/[^/]*(\?.*)?$/, '/');
+    const base = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '/');
     const count = (db.settings.cashier && db.settings.cashier.tableCount) || 12;
     const syncInfo = Store.getSyncInfo();
     const attachSyncParam = syncInfo.syncProvider === 'firebase' && syncInfo.syncUrl && !syncInfo.configuredInFile;
@@ -460,8 +481,9 @@
       return rawUrl + (rawUrl.indexOf('?') >= 0 ? '&' : '?') + 'sync=' + encodeURIComponent(syncInfo.syncUrl);
     }
     const mainLinks = [
-      { title: 'Портал (все 4 страницы)', url: withSync(base + 'portal.html') },
+      { title: 'Портал (все страницы)', url: withSync(base + 'portal.html') },
       { title: '1. Клиент (доставка на дом)', url: withSync(base + 'delivery.html') },
+      { title: '2. Telegram Mini App', url: withSync(base + 'tg-menu.html') },
       { title: '3. Кассир', url: withSync(base + 'cashier.html') },
       { title: '4. Админ-панель', url: withSync(base + 'admin.html') }
     ];
@@ -474,7 +496,10 @@
         '<strong>Столик №' + i + '</strong>' +
         '<div class="qr-slot" data-qr="' + UI.escapeHtml(url) + '"></div>' +
         '<input class="input" style="font-size:0.74rem;" readonly value="' + UI.escapeHtml(url) + '" />' +
-        '<button type="button" class="btn btn-secondary btn-sm no-print" data-copy="' + UI.escapeHtml(url) + '">Копировать для NFC</button>' +
+        '<div style="display:flex;gap:6px;width:100%;justify-content:center;" class="no-print">' +
+        '<a class="btn btn-secondary btn-sm" href="' + UI.escapeHtml(url) + '" target="_blank">Открыть</a>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-copy="' + UI.escapeHtml(url) + '">Копировать NFC</button>' +
+        '</div>' +
         '</div>';
     }
 
@@ -501,16 +526,22 @@
       '<div class="qr-grid">' + tablesHtml + '</div>' +
       '</div>';
 
-    if (typeof qrcode === 'function') {
-      root.querySelectorAll('.qr-slot').forEach(function (slot) {
+    root.querySelectorAll('.qr-slot').forEach(function (slot) {
+      const url = slot.getAttribute('data-qr');
+      let rendered = false;
+      if (typeof qrcode === 'function') {
         try {
-          const qr = qrcode(0, 'M');
-          qr.addData(slot.getAttribute('data-qr'));
+          const qr = qrcode(0, 'L');
+          qr.addData(url);
           qr.make();
           slot.innerHTML = qr.createImgTag(4, 6);
+          rendered = true;
         } catch (_) {}
-      });
-    }
+      }
+      if (!rendered) {
+        slot.innerHTML = '<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(url) + '" alt="QR" width="160" height="160" />';
+      }
+    });
 
     root.querySelectorAll('[data-copy]').forEach(function (btn) {
       btn.onclick = function () {

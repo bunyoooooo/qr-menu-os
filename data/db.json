@@ -11,6 +11,7 @@
       "uz": "restaurant os · all-in-one"
     },
     "logo": "assets/brand-logo.png",
+    "partnerLogo": "assets/logo.svg",
     "currency": "сум",
     "theme": "warm",
     "accentColor": "#1E3A2A",

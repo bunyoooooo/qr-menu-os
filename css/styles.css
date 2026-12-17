@@ -140,6 +140,24 @@ button {
   transform: scale(0.96);
 }
 
+.brand-partner-sep {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--amber);
+  line-height: 1;
+  user-select: none;
+}
+
+.brand-partner-logo {
+  height: 40px;
+  width: 40px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
 .brand-title {
   margin: 0;
   font-family: var(--font-serif);
