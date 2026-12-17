@@ -42,6 +42,14 @@
       pLogoEl.classList.toggle('hidden', !hasPartner);
       if (hasPartner) {
         pLogoEl.src = settings.partnerLogo;
+        const size = Number(settings.partnerLogoSize || 40);
+        const radius = settings.partnerLogoRadius != null ? Number(settings.partnerLogoRadius) : 12;
+        const fit = settings.partnerLogoFit === 'contain' ? 'contain' : 'cover';
+        pLogoEl.style.height = size + 'px';
+        pLogoEl.style.width = fit === 'contain' ? 'auto' : size + 'px';
+        pLogoEl.style.maxWidth = '160px';
+        pLogoEl.style.borderRadius = radius >= 50 ? '999px' : radius + 'px';
+        pLogoEl.style.objectFit = fit;
       }
     }
 

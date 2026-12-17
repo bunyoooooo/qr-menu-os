@@ -89,6 +89,7 @@
       { id: 'dishes', label: I18n.t('tabDishes') },
       { id: 'categories', label: I18n.t('tabCategories') },
       { id: 'appearance', label: I18n.t('tabAppearance') },
+      { id: 'partner', label: 'Лого партнёра' },
       { id: 'cashier', label: I18n.t('tabCashier') },
       { id: 'shifts', label: 'Смены кассиров' },
       { id: 'telegram', label: I18n.t('tabTelegram') },
@@ -799,6 +800,99 @@
     });
   }
 
+  function renderPartnerLogoTab(db, root) {
+    const s = db.settings || {};
+    const curLogo = s.partnerLogo || '';
+    const curSize = Number(s.partnerLogoSize || 40);
+    const curRadius = s.partnerLogoRadius != null ? Number(s.partnerLogoRadius) : 12;
+    const curFit = s.partnerLogoFit === 'contain' ? 'contain' : 'cover';
+
+    root.innerHTML =
+      '<div class="panel-card">' +
+      '<h3 style="margin-top:0;">Настройка логотипа партнёра (рядом с логотипом &amp;)</h3>' +
+      '<p class="muted" style="margin-top:0;font-size:0.9rem;">Загрузите логотип вашего ресторана/партнёра и отрегулируйте его размер, скругление и вид в шапке сайта.</p>' +
+
+      '<div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:16px;padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
+      '<span class="muted" style="font-size:0.82rem;margin-right:8px;">Предпросмотр в шапке:</span>' +
+      '<img src="' + UI.escapeHtml(s.logo || 'assets/brand-logo.png') + '" style="height:44px;width:auto;object-fit:contain;" />' +
+      '<span id="pPrevSep" class="brand-partner-sep ' + (curLogo ? '' : 'hidden') + '">&amp;</span>' +
+      '<img id="pPrevImg" class="brand-partner-logo ' + (curLogo ? '' : 'hidden') + '" src="' + UI.escapeHtml(curLogo || 'assets/logo.svg') + '" style="height:' + curSize + 'px;width:' + (curFit === 'contain' ? 'auto' : curSize + 'px') + ';max-width:160px;border-radius:' + (curRadius >= 50 ? '999px' : curRadius + 'px') + ';object-fit:' + curFit + ';" />' +
+      '</div>' +
+
+      '<form id="partnerLogoForm" class="form-grid" style="max-width:620px;">' +
+      '<div class="field"><label>Файл или ссылка на логотип партнёра</label>' +
+      '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">' +
+      '<input id="pLogoUrl" class="input" style="flex:1;min-width:220px;" placeholder="assets/logo.svg или https://..." value="' + UI.escapeHtml(curLogo) + '" />' +
+      '<label class="btn btn-secondary btn-sm" style="margin:0;white-space:nowrap;cursor:pointer;">📁 Загрузить фото<input id="pLogoFile" type="file" accept="image/*" class="hidden" /></label>' +
+      '<button type="button" id="pLogoClear" class="btn btn-danger btn-sm">Скрыть лого</button>' +
+      '</div></div>' +
+
+      '<div class="form-row-2">' +
+      '<div class="field"><label>Размер (высота): <strong id="pSizeVal">' + curSize + ' px</strong></label>' +
+      '<input id="pSizeRange" type="range" min="28" max="72" step="2" value="' + curSize + '" style="width:100%;" /></div>' +
+      '<div class="field"><label>Скругление углов: <strong id="pRadiusVal">' + curRadius + ' px</strong></label>' +
+      '<input id="pRadiusRange" type="range" min="0" max="50" step="2" value="' + curRadius + '" style="width:100%;" /></div>' +
+      '</div>' +
+
+      '<div class="field"><label>Формат отображения</label>' +
+      '<select id="pFitSelect" class="select" style="max-width:300px;">' +
+      '<option value="cover" ' + (curFit === 'cover' ? 'selected' : '') + '>Квадрат / Круг (обрезать по рамке)</option>' +
+      '<option value="contain" ' + (curFit === 'contain' ? 'selected' : '') + '>Широкий логотип (сохранить пропорции)</option>' +
+      '</select></div>' +
+
+      '<button type="submit" class="btn btn-primary" style="justify-self:start;">Сохранить настройки логотипа</button>' +
+      '</form></div>';
+
+    function updatePreview() {
+      const url = document.getElementById('pLogoUrl').value.trim();
+      const size = Number(document.getElementById('pSizeRange').value || 40);
+      const radius = Number(document.getElementById('pRadiusRange').value || 12);
+      const fit = document.getElementById('pFitSelect').value;
+      document.getElementById('pSizeVal').textContent = size + ' px';
+      document.getElementById('pRadiusVal').textContent = radius >= 50 ? 'Круг' : radius + ' px';
+
+      const sep = document.getElementById('pPrevSep');
+      const img = document.getElementById('pPrevImg');
+      sep.classList.toggle('hidden', !url);
+      img.classList.toggle('hidden', !url);
+      if (url) {
+        img.src = url;
+        img.style.height = size + 'px';
+        img.style.width = fit === 'contain' ? 'auto' : size + 'px';
+        img.style.borderRadius = radius >= 50 ? '999px' : radius + 'px';
+        img.style.objectFit = fit;
+      }
+    }
+
+    document.getElementById('pLogoFile').onchange = async function (e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      document.getElementById('pLogoUrl').value = await resizeImageToDataUrl(f, 320, 320);
+      updatePreview();
+    };
+    document.getElementById('pLogoUrl').oninput = updatePreview;
+    document.getElementById('pSizeRange').oninput = updatePreview;
+    document.getElementById('pRadiusRange').oninput = updatePreview;
+    document.getElementById('pFitSelect').onchange = updatePreview;
+    document.getElementById('pLogoClear').onclick = function () {
+      document.getElementById('pLogoUrl').value = '';
+      updatePreview();
+    };
+
+    document.getElementById('partnerLogoForm').onsubmit = async function (e) {
+      e.preventDefault();
+      const next = Object.assign({}, Store.getDb().settings, {
+        partnerLogo: document.getElementById('pLogoUrl').value.trim(),
+        partnerLogoSize: Number(document.getElementById('pSizeRange').value || 40),
+        partnerLogoRadius: Number(document.getElementById('pRadiusRange').value || 12),
+        partnerLogoFit: document.getElementById('pFitSelect').value
+      });
+      await Store.saveSection('settings', next);
+      UI.showToast(I18n.t('savedToast'), 'success');
+      renderHeader();
+    };
+  }
+
   function renderWorkspace() {
     const db = Store.getDb();
     renderHeader();
@@ -808,6 +902,7 @@
     if (activeTab === 'dishes') renderDishesTab(db, root);
     else if (activeTab === 'categories') renderCategoriesTab(db, root);
     else if (activeTab === 'appearance') renderAppearanceTab(db, root);
+    else if (activeTab === 'partner') renderPartnerLogoTab(db, root);
     else if (activeTab === 'cashier') renderCashierSettingsTab(db, root);
     else if (activeTab === 'shifts') renderShiftsTab(db, root);
     else if (activeTab === 'telegram') renderTelegramTab(db, root);
