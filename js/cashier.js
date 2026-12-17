@@ -4,6 +4,7 @@
   let knownOrderIds = new Set();
   let knownWaiterIds = new Set();
   let initialLoaded = false;
+  let waiterTimerId = null;
 
   function renderSyncBadge() {
     const badge = document.getElementById('syncBadge');
@@ -188,19 +189,42 @@
       });
     }
 
-    // Waiter calls banner
+    // Waiter calls banner (stays 90 seconds = 1.5 min or until "Официант прибыл" is clicked)
     const waiterWrap = document.getElementById('waiterCallsWrap');
+    const WAITER_TTL_MS = 90000;
     if (waiterWrap) {
-      if (!waiterCalls.length) {
+      const nowMs = Date.now();
+      const visibleCalls = [];
+      waiterCalls.forEach(function (c) {
+        const age = nowMs - Number(c.createdAt || nowMs);
+        if (age >= WAITER_TTL_MS) {
+          if (Store.dismissWaiterCall) Store.dismissWaiterCall(c.id);
+        } else {
+          visibleCalls.push(c);
+        }
+      });
+
+      if (!visibleCalls.length) {
         waiterWrap.classList.add('hidden');
         waiterWrap.innerHTML = '';
+        if (waiterTimerId) {
+          clearInterval(waiterTimerId);
+          waiterTimerId = null;
+        }
       } else {
         waiterWrap.classList.remove('hidden');
-        waiterWrap.innerHTML = waiterCalls.map(function (c) {
+        waiterWrap.innerHTML = visibleCalls.map(function (c) {
+          const leftSec = Math.max(0, Math.ceil((WAITER_TTL_MS - (Date.now() - Number(c.createdAt || Date.now()))) / 1000));
+          const mm = String(Math.floor(leftSec / 60)).padStart(2, '0');
+          const ss = String(leftSec % 60).padStart(2, '0');
           return (
-            '<div class="panel-card" style="margin-bottom:8px;padding:12px 16px;border-left:5px solid var(--warning);background:var(--warning-soft);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">' +
-            '<div><strong>🔔 ' + UI.escapeHtml(I18n.t('waiterAlertTitle', { num: c.tableNumber })) + '</strong> <span class="muted">· ' + UI.escapeHtml(UI.formatTime(c.createdAt)) + '</span></div>' +
-            '<button type="button" class="btn btn-warning btn-sm" data-wdismiss="' + UI.escapeHtml(c.id) + '">' + UI.escapeHtml(I18n.t('waiterDismissBtn')) + '</button>' +
+            '<div class="panel-card" style="margin-bottom:10px;padding:14px 18px;border-left:6px solid var(--warning);background:var(--warning-soft);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">' +
+            '<div>' +
+            '<strong style="font-size:1.05rem;">🔔 ' + UI.escapeHtml(I18n.t('waiterAlertTitle', { num: c.tableNumber })) + '</strong> ' +
+            '<span class="muted">· ' + UI.escapeHtml(UI.formatTime(c.createdAt)) + '</span> ' +
+            '<span class="pill pill-warning" data-wtimer="' + UI.escapeHtml(c.id) + '" data-wcreated="' + Number(c.createdAt || Date.now()) + '" style="margin-left:6px;">' + mm + ':' + ss + '</span>' +
+            '</div>' +
+            '<button type="button" class="btn btn-warning" data-wdismiss="' + UI.escapeHtml(c.id) + '">✔ ' + UI.escapeHtml(I18n.t('waiterDismissBtn')) + '</button>' +
             '</div>'
           );
         }).join('');
@@ -210,6 +234,28 @@
             await Store.dismissWaiterCall(btn.getAttribute('data-wdismiss'));
           };
         });
+        if (!waiterTimerId) {
+          waiterTimerId = setInterval(function () {
+            const badges = waiterWrap.querySelectorAll('[data-wtimer]');
+            if (!badges.length) {
+              clearInterval(waiterTimerId);
+              waiterTimerId = null;
+              return;
+            }
+            badges.forEach(function (badge) {
+              const id = badge.getAttribute('data-wtimer');
+              const created = Number(badge.getAttribute('data-wcreated') || Date.now());
+              const leftSec = Math.max(0, Math.ceil((WAITER_TTL_MS - (Date.now() - created)) / 1000));
+              if (leftSec <= 0) {
+                if (Store.dismissWaiterCall) Store.dismissWaiterCall(id);
+              } else {
+                const mm = String(Math.floor(leftSec / 60)).padStart(2, '0');
+                const ss = String(leftSec % 60).padStart(2, '0');
+                badge.textContent = mm + ':' + ss;
+              }
+            });
+          }, 1000);
+        }
       }
     }
 

@@ -59,7 +59,71 @@
     }, 3600);
   }
 
+  let adminGestureStep = 0; // 0->1(ru)->2(ru)->3(uz)->4(uz)->5(logo)->6(logo -> admin.html)
+  let adminGestureTimer = null;
+  let adminLogoBound = false;
+
+  function resetAdminGesture() {
+    adminGestureStep = 0;
+    if (adminGestureTimer) {
+      clearTimeout(adminGestureTimer);
+      adminGestureTimer = null;
+    }
+  }
+
+  function bumpAdminGestureTimer() {
+    if (adminGestureTimer) clearTimeout(adminGestureTimer);
+    adminGestureTimer = setTimeout(resetAdminGesture, 15000);
+  }
+
+  function advanceAdminGesture(token) {
+    if (token === 'ru') {
+      if (adminGestureStep === 0 || adminGestureStep === 1) {
+        adminGestureStep++;
+        bumpAdminGestureTimer();
+      } else if (adminGestureStep === 2) {
+        bumpAdminGestureTimer();
+      } else {
+        adminGestureStep = 1;
+        bumpAdminGestureTimer();
+      }
+      return;
+    }
+    if (token === 'uz') {
+      if (adminGestureStep === 2 || adminGestureStep === 3) {
+        adminGestureStep++;
+        bumpAdminGestureTimer();
+      } else {
+        resetAdminGesture();
+      }
+      return;
+    }
+    if (token === 'logo') {
+      if (adminGestureStep === 4) {
+        adminGestureStep = 5;
+        bumpAdminGestureTimer();
+      } else if (adminGestureStep === 5) {
+        resetAdminGesture();
+        window.location.href = 'admin.html';
+      } else {
+        resetAdminGesture();
+      }
+    }
+  }
+
+  function bindAdminLogoGesture() {
+    if (adminLogoBound) return;
+    const logo = document.getElementById('brandLogo');
+    if (logo) {
+      adminLogoBound = true;
+      logo.addEventListener('click', function () {
+        advanceAdminGesture('logo');
+      });
+    }
+  }
+
   function renderLangSwitcher(containerId, onChange) {
+    bindAdminLogoGesture();
     const el = document.getElementById(containerId);
     if (!el) return;
     const cur = I18n.getLang();
@@ -70,7 +134,9 @@
       '</div>';
     el.querySelectorAll('.lang-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        I18n.setLang(btn.getAttribute('data-lang'));
+        const lang = btn.getAttribute('data-lang');
+        advanceAdminGesture(lang);
+        I18n.setLang(lang);
         renderLangSwitcher(containerId, onChange);
         if (onChange) onChange();
       });
