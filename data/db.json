@@ -1,210 +1,832 @@
 {
-  "version": 1,
-  "updatedAt": 1765360000000,
-  "settings": {
-    "restaurantName": {
-      "ru": "QrNfcMenu",
-      "uz": "QrNfcMenu"
-    },
-    "tagline": {
-      "ru": "restaurant os · all-in-one",
-      "uz": "restaurant os · all-in-one"
-    },
-    "logo": "assets/brand-logo.png",
-    "partnerLogo": "assets/logo.svg",
-    "currency": "сум",
-    "theme": "warm",
-    "accentColor": "#1E3A2A",
-    "deliveryFee": 15000,
-    "freeDeliveryFrom": 150000,
-    "adminPasswordHash": "ac9689e2272427085e35b9d3e3e8bed88cb3434828b43b86fc0596cad4c6e270",
-    "cashier": {
-      "title": {
-        "ru": "Касса ресторана",
-        "uz": "Restoran kassasi"
-      },
-      "soundEnabled": true,
-      "compactMode": false,
-      "showCompleted": true,
-      "tableCount": 12
-    },
-    "telegram": {
-      "enabled": false,
-      "botToken": "",
-      "chatId": "",
-      "sendOnWaiterCall": true,
-      "sendOnStatusChange": false
-    }
-  },
-  "categories": [
-    { "id": "mains", "name": { "ru": "Горячие блюда", "uz": "Issiq taomlar" }, "order": 1 },
-    { "id": "salads", "name": { "ru": "Салаты", "uz": "Salatlar" }, "order": 2 },
-    { "id": "soups", "name": { "ru": "Супы", "uz": "Sho'rvalar" }, "order": 3 },
-    { "id": "bakery", "name": { "ru": "Выпечка", "uz": "Pishiriqlar" }, "order": 4 },
-    { "id": "drinks", "name": { "ru": "Напитки", "uz": "Ichimliklar" }, "order": 5 },
-    { "id": "desserts", "name": { "ru": "Десерты", "uz": "Desertlar" }, "order": 6 }
-  ],
-  "dishes": [
-    {
-      "id": "dish_plov",
-      "categoryId": "mains",
-      "name": { "ru": "Плов по-самаркандски", "uz": "Samarqandcha osh" },
-      "description": {
-        "ru": "Рассыпчатый рис лазер, томлёная говядина, жёлтая морковь, нут и зира.",
-        "uz": "Lazer guruchi, yumshoq mol go'shti, sariq sabzi, no'xat va zira bilan."
-      },
-      "price": 48000,
-      "stock": 25,
-      "available": true,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Samarkand_palov.jpg/330px-Samarkand_palov.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "dish_shashlik",
-      "categoryId": "mains",
-      "name": { "ru": "Шашлык из баранины", "uz": "Qo'y go'shtidan shashlik" },
-      "description": {
-        "ru": "Сочные кусочки мякоти на углях с маринованным луком и лавашом.",
-        "uz": "Ko'mirda pishirilgan sersuv qo'y go'shti, piyoz va lavash bilan."
-      },
-      "price": 56000,
-      "stock": 18,
-      "available": true,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Afghan_lamb_kebabs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-      "id": "dish_lagman",
-      "categoryId": "mains",
-      "name": { "ru": "Уйгурский лагман", "uz": "Uyg'ur lag'moni" },
-      "description": {
-        "ru": "Тянутая вручную лапша с обжаренной говядиной, перцем и соусом.",
-        "uz": "Qo'lda cho'zilgan xamir, qovurilgan mol go'shti va sabzavotli qayla."
-      },
-      "price": 42000,
-      "stock": 20,
-      "available": true,
-      "image": "https://www.themealdb.com/images/media/meals/zry07j1763779321.jpg"
-    },
-    {
-      "id": "dish_caesar",
-      "categoryId": "salads",
-      "name": { "ru": "Цезарь с курицей гриль", "uz": "Gril tovuqli Sezar" },
-      "description": {
-        "ru": "Хрустящий романо, филе гриль, соус цезарь, пармезан и гренки.",
-        "uz": "Qarsildoq romano salati, gril tovuq, parmezan va maxsus sous."
-      },
-      "price": 39000,
-      "stock": 15,
-      "available": true,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Caesar_salad_with_chicken%2C_homemade_-_Massachusetts.jpg/960px-Caesar_salad_with_chicken%2C_homemade_-_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "id": "dish_achichuk",
-      "categoryId": "salads",
-      "name": { "ru": "Салат Ачичук", "uz": "Achichuk salati" },
-      "description": {
-        "ru": "Спелые розовые томаты, тонкий красный лук, базилик и острый перец.",
-        "uz": "Pishgan pushti pomidor, yupqa qizil piyoz, rayhon va achchiq qalampir."
-      },
-      "price": 18000,
-      "stock": 30,
-      "available": true,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/-2017-03-08_Tomato%2C_basil_and_onion_salad%2C_Trimingham.JPG/960px--2017-03-08_Tomato%2C_basil_and_onion_salad%2C_Trimingham.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "id": "dish_shurpa",
-      "categoryId": "soups",
-      "name": { "ru": "Шурпа по-домашнему", "uz": "Uy sharoitida sho'rva" },
-      "description": {
-        "ru": "Наваристый бульон из баранины с крупными овощами и зеленью.",
-        "uz": "Qo'y go'shtidan to'yimli bulyon, yirik sabzavotlar va ko'katlar bilan."
-      },
-      "price": 34000,
-      "stock": 20,
-      "available": true,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Bean_soup_with_tomatoes_and_red_peppers.jpeg/960px-Bean_soup_with_tomatoes_and_red_peppers.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "dish_samsa",
-      "categoryId": "bakery",
-      "name": { "ru": "Самса из тандыра (2 шт.)", "uz": "Tandirdan somsa (2 dona)" },
-      "description": {
-        "ru": "Слоёное тесто с рубленой говядиной, луком и кунжутом.",
-        "uz": "Qatlama xamir, maydalangan mol go'shti, piyoz va kunjut bilan."
-      },
-      "price": 24000,
-      "stock": 35,
-      "available": true,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/%27Parmuda%27-uzbek_samsa-02.jpg/960px-%27Parmuda%27-uzbek_samsa-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "id": "dish_khachapuri",
-      "categoryId": "bakery",
-      "name": { "ru": "Хачапури по-аджарски", "uz": "Adjaricha xachapuri" },
-      "description": {
-        "ru": "Лодочка из печи с тягучим сыром сулугуни и сливочным яйцом.",
-        "uz": "Pechdan chiqqan qayiqcha, erigan suluguni pishlog'i va tuxum bilan."
-      },
-      "price": 45000,
-      "stock": 14,
-      "available": true,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Adjarian_Khachapuri_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-      "id": "dish_lemonade",
-      "categoryId": "drinks",
-      "name": { "ru": "Ягодный лимонад 0.5 л", "uz": "Rezavorli limonad 0.5 l" },
-      "description": {
-        "ru": "Свежая малина, клубника, мята, сок лимона и газированная вода.",
-        "uz": "Yangi malina, qulupnay, yalpiz, limon sharbati va gazli suv."
-      },
-      "price": 22000,
-      "stock": 40,
-      "available": true,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/2020-03-05_19_54_23_A_glass_of_raspberry_lemonade_at_the_Applebee%27s_in_Fair_Lakes%2C_Fairfax_County%2C_Virginia.jpg/960px-2020-03-05_19_54_23_A_glass_of_raspberry_lemonade_at_the_Applebee%27s_in_Fair_Lakes%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "id": "dish_tea",
-      "categoryId": "drinks",
-      "name": { "ru": "Чай с чабрецом (чайник)", "uz": "Tog' rayhonli choy (choynak)" },
-      "description": {
-        "ru": "Ароматный чёрный чай с горным чабрецом, лимоном и мятой.",
-        "uz": "Tog' rayhoni, limon va yalpizli xushbo'y qora choy."
-      },
-      "price": 16000,
-      "stock": 40,
-      "available": true,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Longjing_tea_steeping_in_gaiwan.jpg/330px-Longjing_tea_steeping_in_gaiwan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "dish_medovik",
-      "categoryId": "desserts",
-      "name": { "ru": "Домашний медовик", "uz": "Uy medovigi" },
-      "description": {
-        "ru": "Нежные медовые коржи со сметанным кремом и карамельной крошкой.",
-        "uz": "Smetanali krem va karamelli mayda bilan yumshoq asalli tort."
-      },
-      "price": 28000,
-      "stock": 12,
-      "available": true,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Medovik.jpg/960px-Medovik.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-    },
-    {
-      "id": "dish_cheesecake",
-      "categoryId": "desserts",
-      "name": { "ru": "Чизкейк Сан-Себастьян", "uz": "San-Sebastyan chizkeyki" },
-      "description": {
-        "ru": "Карамельная корочка и нежнейшая сливочная середина с ягодным соусом.",
-        "uz": "Karamelli qobiq va rezavorli sous bilan mayin qaymoqli chizkeyk."
-      },
-      "price": 36000,
-      "stock": 10,
-      "available": true,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Burnt_Bake_Cheesecake_Khas_Basque_Spanyol.jpg/960px-Burnt_Bake_Cheesecake_Khas_Basque_Spanyol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "orders": {},
-  "waiterCalls": {},
-  "shifts": {},
-  "disabledTables": {},
-  "missedOrdersCount": 0
+    "version":  1,
+    "updatedAt":  1765360000000,
+    "settings":  {
+                     "restaurantName":  {
+                                            "ru":  "QrNfcMenu",
+                                            "uz":  "QrNfcMenu"
+                                        },
+                     "tagline":  {
+                                     "ru":  "restaurant os · all-in-one",
+                                     "uz":  "restaurant os · all-in-one"
+                                 },
+                     "logo":  "assets/brand-logo.png",
+                     "partnerLogo":  "assets/logo.svg",
+                     "currency":  "сум",
+                     "theme":  "warm",
+                     "accentColor":  "#1E3A2A",
+                     "deliveryFee":  15000,
+                     "freeDeliveryFrom":  150000,
+                     "adminPasswordHash":  "ac9689e2272427085e35b9d3e3e8bed88cb3434828b43b86fc0596cad4c6e270",
+                     "cashier":  {
+                                     "title":  {
+                                                   "ru":  "Касса ресторана",
+                                                   "uz":  "Restoran kassasi"
+                                               },
+                                     "soundEnabled":  true,
+                                     "compactMode":  false,
+                                     "showCompleted":  true,
+                                     "tableCount":  12
+                                 },
+                     "telegram":  {
+                                      "enabled":  false,
+                                      "botToken":  "",
+                                      "chatId":  "",
+                                      "sendOnWaiterCall":  true,
+                                      "sendOnStatusChange":  false
+                                  }
+                 },
+    "categories":  [
+                       {
+                           "name":  {
+                                        "ru":  "Лаваш и Донар",
+                                        "uz":  "Lavash va Donar"
+                                    },
+                           "id":  "lavash",
+                           "order":  1
+                       },
+                       {
+                           "name":  {
+                                        "ru":  "Бургеры и Хот-доги",
+                                        "uz":  "Burger va Hot-doglar"
+                                    },
+                           "id":  "burgers",
+                           "order":  2
+                       },
+                       {
+                           "name":  {
+                                        "ru":  "Пицца и Курица",
+                                        "uz":  "Pitsa va Tovuq"
+                                    },
+                           "id":  "pizza",
+                           "order":  3
+                       },
+                       {
+                           "name":  {
+                                        "ru":  "Картофель и Снеки",
+                                        "uz":  "Fri va Sneklar"
+                                    },
+                           "id":  "snacks",
+                           "order":  4
+                       },
+                       {
+                           "name":  {
+                                        "ru":  "Быстрый перекус",
+                                        "uz":  "Yengil tamaddi"
+                                    },
+                           "id":  "bakery",
+                           "order":  5
+                       },
+                       {
+                           "name":  {
+                                        "ru":  "Холодные напитки",
+                                        "uz":  "Salqin ichimliklar"
+                                    },
+                           "id":  "cold_drinks",
+                           "order":  6
+                       },
+                       {
+                           "name":  {
+                                        "ru":  "Кофе и Коктейли",
+                                        "uz":  "Qahva va Kokteyllar"
+                                    },
+                           "id":  "hot_drinks",
+                           "order":  7
+                       }
+                   ],
+    "dishes":  [
+                   {
+                       "stock":  50,
+                       "id":  "ff_lavash_beef",
+                       "name":  {
+                                    "ru":  "Лаваш классический говяжий",
+                                    "uz":  "Klassik mol go\u0027shtli lavash"
+                                },
+                       "categoryId":  "lavash",
+                       "price":  30000,
+                       "description":  {
+                                           "ru":  "Тонкий лаваш, сочная говядина, свежие огурцы, томаты, чипсы и соус.",
+                                           "uz":  "Yupqa lavash, mol go\u0027shti, bodring, pomidor, chipslar va maxsus sous."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/swo87v1763595282.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_lavash_cheese",
+                       "name":  {
+                                    "ru":  "Лаваш куриный сырный",
+                                    "uz":  "Pishloqli tovuq lavash"
+                                },
+                       "categoryId":  "lavash",
+                       "price":  28000,
+                       "description":  {
+                                           "ru":  "Нежное куриное филе, расплавленный сыр, овощи и сливочный соус.",
+                                           "uz":  "Mayin tovuq filesi, eritilgan pishloq, sabzavotlar va qaymoqli sous."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/prrirc1763781360.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_lavash_spicy",
+                       "name":  {
+                                    "ru":  "Лаваш острый «Гулистан»",
+                                    "uz":  "Achchiq «Guliston» lavash"
+                                },
+                       "categoryId":  "lavash",
+                       "price":  32000,
+                       "description":  {
+                                           "ru":  "Фирменный острый лаваш с двойной порцией мяса и перцем халапеньо.",
+                                           "uz":  "Ikki hissa go\u0027sht va achchiq xalapenyo bilan maxsus lavash."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/swo87v1763595282.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_donar",
+                       "name":  {
+                                    "ru":  "Донар-шаурма в лепёшке",
+                                    "uz":  "Nonda donar-shaurma"
+                                },
+                       "categoryId":  "lavash",
+                       "price":  27000,
+                       "description":  {
+                                           "ru":  "Хрустящая лепёшка с рубленой говядиной, капустным салатом и чесночным соусом.",
+                                           "uz":  "Qarsildoq non ichida mol go\u0027shti, karam salati va sarimsoqli sous."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/djdg8l1784578885.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_shaurma_mini",
+                       "name":  {
+                                    "ru":  "Шаурма мини",
+                                    "uz":  "Mini shaurma"
+                                },
+                       "categoryId":  "lavash",
+                       "price":  22000,
+                       "description":  {
+                                           "ru":  "Удобная порция шаурмы с курицей, маринованным огурчиком и соусом.",
+                                           "uz":  "Tovuq go\u0027shti, tuzlangan bodring va sousli qulay mini shaurma."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/j80gmw1764372176.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_burger_classic",
+                       "name":  {
+                                    "ru":  "Гамбургер классический",
+                                    "uz":  "Klassik gamburger"
+                                },
+                       "categoryId":  "burgers",
+                       "price":  26000,
+                       "description":  {
+                                           "ru":  "Мягкая булочка, говяжья котлета, салат айсберг, томат и фирменный соус.",
+                                           "uz":  "Yumshoq bulochka, mol go\u0027shtli kotlet, salat, pomidor va sous."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/lgmnff1763789847.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_cheeseburger",
+                       "name":  {
+                                    "ru":  "Чизбургер двойной",
+                                    "uz":  "Qo\u0027shaloq chizburger"
+                                },
+                       "categoryId":  "burgers",
+                       "price":  34000,
+                       "description":  {
+                                           "ru":  "Двойная говяжья котлета, два ломтика чеддера, огурчики и горчичный соус.",
+                                           "uz":  "Ikki qavat mol go\u0027shtli kotlet, chedder pishlog\u0027i va tuzlangan bodring."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/44bzep1761848278.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_chickenburger",
+                       "name":  {
+                                    "ru":  "Чикенбургер хрустящий",
+                                    "uz":  "Qarsildoq chikenburger"
+                                },
+                       "categoryId":  "burgers",
+                       "price":  25000,
+                       "description":  {
+                                           "ru":  "Куриная котлета в панировке, свежий салат, сыр и лёгкий майонез.",
+                                           "uz":  "Panirlangan tovuq kotleti, yangi salat bargi, pishloq va mayonez."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/k420tj1585565244.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_grand_burger",
+                       "name":  {
+                                    "ru":  "Дабл-бургер «Гранд»",
+                                    "uz":  "«Grand» dabl-burger"
+                                },
+                       "categoryId":  "burgers",
+                       "price":  39000,
+                       "description":  {
+                                           "ru":  "Большой бургер с говядиной, сыром, кольцами лука и соусом барбекю.",
+                                           "uz":  "Katta mol go\u0027shtli burger, pishloq, piyoz halqalari va barbekyu sousi."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/44bzep1761848278.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_hotdog_royal",
+                       "name":  {
+                                    "ru":  "Хот-дог королевский (2 сосиски)",
+                                    "uz":  "Qirollik hot-dog (2 sosiska)"
+                                },
+                       "categoryId":  "burgers",
+                       "price":  20000,
+                       "description":  {
+                                           "ru":  "Две сочные сосиски, корейская морковь, огурчики, кетчуп и сырный соус.",
+                                           "uz":  "Ikkita sersuv sosiska, koreys sabzisi, bodring, ketchup va pishloqli sous."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/j80gmw1764372176.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_hotdog_classic",
+                       "name":  {
+                                    "ru":  "Хот-дог классический",
+                                    "uz":  "Klassik hot-dog"
+                                },
+                       "categoryId":  "burgers",
+                       "price":  15000,
+                       "description":  {
+                                           "ru":  "Традиционный хот-дог в тёплой булочке с сосиской, кетчупом и горчицей.",
+                                           "uz":  "Issiq bulochkada sosiska, ketchup va xantal bilan klassik hot-dog."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/djdg8l1784578885.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_club_sandwich",
+                       "name":  {
+                                    "ru":  "Клаб-сэндвич с курицей и фри",
+                                    "uz":  "Tovuqli klab-sendvich va fri"
+                                },
+                       "categoryId":  "burgers",
+                       "price":  32000,
+                       "description":  {
+                                           "ru":  "Трёхслойный тост с куриным филе, сыром, томатом и порцией картофеля фри.",
+                                           "uz":  "Tovuq filesi, pishloq, pomidorli uch qavat sendvich va kartoshka fri."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/xr0n4r1576788363.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_pizza_marg",
+                       "name":  {
+                                    "ru":  "Пицца Маргарита (30 см)",
+                                    "uz":  "Margarita pitsasi (30 sm)"
+                                },
+                       "categoryId":  "pizza",
+                       "price":  48000,
+                       "description":  {
+                                           "ru":  "Тонкое тесто, томатный соус из спелых помидоров, моцарелла и базилик.",
+                                           "uz":  "Yupqa xamir, pomidor sousi, motsarella pishlog\u0027i va rayhon."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/x0lk931587671540.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_pizza_pepp",
+                       "name":  {
+                                    "ru":  "Пицца Пепперони (30 см)",
+                                    "uz":  "Pepperoni pitsasi (30 sm)"
+                                },
+                       "categoryId":  "pizza",
+                       "price":  58000,
+                       "description":  {
+                                           "ru":  "Пикантная колбаса пепперони, тягучая моцарелла и орегано.",
+                                           "uz":  "Mazali pepperoni kolbasasi, eritilgan motsarella va oregano."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/wf49qs1763075222.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_wings",
+                       "name":  {
+                                    "ru":  "Куриные крылышки KFC (6 шт.)",
+                                    "uz":  "KFC tovuq qanotchalari (6 dona)"
+                                },
+                       "categoryId":  "pizza",
+                       "price":  32000,
+                       "description":  {
+                                           "ru":  "Хрустящие золотистые крылышки в пряной панировке с соусом на выбор.",
+                                           "uz":  "Ziravorli panirovkada qarsildoq oltinrang tovuq qanotchalari."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/cj56fs1762340001.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_fries_std",
+                       "name":  {
+                                    "ru":  "Картофель фри (стандарт)",
+                                    "uz":  "Kartoshka fri (o\u0027rtacha)"
+                                },
+                       "categoryId":  "snacks",
+                       "price":  14000,
+                       "description":  {
+                                           "ru":  "Хрустящий золотистый картофель фри с морской солью.",
+                                           "uz":  "Dengiz tuzi sepilgan qarsildoq oltinrang kartoshka fri."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/j223gc1784579841.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_fries_big",
+                       "name":  {
+                                    "ru":  "Картофель фри (большой)",
+                                    "uz":  "Kartoshka fri (katta)"
+                                },
+                       "categoryId":  "snacks",
+                       "price":  18000,
+                       "description":  {
+                                           "ru":  "Большая порция горячего картофеля фри для компании.",
+                                           "uz":  "Do\u0027stlar davrasi uchun katta porsiya issiq kartoshka fri."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/j223gc1784579841.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_wedges",
+                       "name":  {
+                                    "ru":  "Картофельные дольки",
+                                    "uz":  "Qishloqcha kartoshka bo\u0027laklari"
+                                },
+                       "categoryId":  "snacks",
+                       "price":  17000,
+                       "description":  {
+                                           "ru":  "Запечённые дольки картофеля с чесноком и ароматными травами.",
+                                           "uz":  "Sarimsoq va xushbo\u0027y ko\u0027katlar bilan pishirilgan kartoshka bo\u0027laklari."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_nuggets",
+                       "name":  {
+                                    "ru":  "Куриные наггетсы (6 шт.)",
+                                    "uz":  "Tovuqli naggetslar (6 dona)"
+                                },
+                       "categoryId":  "snacks",
+                       "price":  20000,
+                       "description":  {
+                                           "ru":  "Сочное куриное филе в хрустящей корочке, 6 штук.",
+                                           "uz":  "Qarsildoq qobiqda sersuv tovuq filesidan 6 dona naggets."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/er4d081765186828.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_strips",
+                       "name":  {
+                                    "ru":  "Хрустящие стрипсы (4 шт.)",
+                                    "uz":  "Qarsildoq stripslar (4 dona)"
+                                },
+                       "categoryId":  "snacks",
+                       "price":  24000,
+                       "description":  {
+                                           "ru":  "Нежные полоски куриного филе в панировке с чесночным соусом.",
+                                           "uz":  "Panirovkadagi mayin tovuq bo\u0027lakchalari sarimsoqli sous bilan."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/cj56fs1762340001.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_cheese_sticks",
+                       "name":  {
+                                    "ru":  "Сырные палочки (5 шт.)",
+                                    "uz":  "Pishloqli tayoqchalar (5 dona)"
+                                },
+                       "categoryId":  "snacks",
+                       "price":  22000,
+                       "description":  {
+                                           "ru":  "Тягучая моцарелла в золотистой панировке — идеальный перекус.",
+                                           "uz":  "Oltinrang panirovkadagi eritilgan motsarella — ajoyib yengil tamaddi."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/7i6csk1780094394.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_onion_rings",
+                       "name":  {
+                                    "ru":  "Луковые кольца (8 шт.)",
+                                    "uz":  "Piyoz halqalari (8 dona)"
+                                },
+                       "categoryId":  "snacks",
+                       "price":  15000,
+                       "description":  {
+                                           "ru":  "Хрустящие луковые кольца во фритюре с соусом барбекю.",
+                                           "uz":  "Barbekyu sousi bilan qarsildoq piyoz halqalari."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/dk70uv1784670127.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_mini_taco",
+                       "name":  {
+                                    "ru":  "Мини-тако с курицей (2 шт.)",
+                                    "uz":  "Tovuqli mini-tako (2 dona)"
+                                },
+                       "categoryId":  "snacks",
+                       "price":  21000,
+                       "description":  {
+                                           "ru":  "Два хрустящих тако с рубленой курицей, кукурузой и сыром.",
+                                           "uz":  "Maydalangan tovuq, makkajo\u0027xori va pishloqli ikkita mini-tako."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/ypxvwv1505333929.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_borek",
+                       "name":  {
+                                    "ru":  "Сырная бурека / чебурек",
+                                    "uz":  "Pishloqli borek / cheburek"
+                                },
+                       "categoryId":  "bakery",
+                       "price":  14000,
+                       "description":  {
+                                           "ru":  "Хрустящая выпечка с тягучим сыром и зеленью.",
+                                           "uz":  "Eritilgan pishloq va ko\u0027katli qarsildoq pishiriq."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/oal8x31764119345.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_samsa_snack",
+                       "name":  {
+                                    "ru":  "Самса слоёная (перекус)",
+                                    "uz":  "Qatlama somsa"
+                                },
+                       "categoryId":  "bakery",
+                       "price":  10000,
+                       "description":  {
+                                           "ru":  "Свежая слоёная самса с рубленой говядиной и кунжутом.",
+                                           "uz":  "Maydalangan mol go\u0027shti va kunjutli issiq qatlama somsa."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/qysyss1511558054.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_toast",
+                       "name":  {
+                                    "ru":  "Тост-сэндвич с сыром",
+                                    "uz":  "Pishloqli tost-sendvich"
+                                },
+                       "categoryId":  "bakery",
+                       "price":  18000,
+                       "description":  {
+                                           "ru":  "Поджаренный тост с двумя видами сыра и зеленью.",
+                                           "uz":  "Ikki xil pishloq va ko\u0027katli qovurilgan tost."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/qqpwsy1511796276.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_light_salad",
+                       "name":  {
+                                    "ru":  "Лёгкий салат с курицей",
+                                    "uz":  "Tovuqli yengil salat"
+                                },
+                       "categoryId":  "bakery",
+                       "price":  19000,
+                       "description":  {
+                                           "ru":  "Свежие овощи, листья салата, курица гриль и лёгкая заправка.",
+                                           "uz":  "Yangi sabzavotlar, salat bargi va gril tovuqli yengil salat."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/bqx8mc1782684286.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_donut",
+                       "name":  {
+                                    "ru":  "Пончик с глазурью",
+                                    "uz":  "Glazurli ponchik"
+                                },
+                       "categoryId":  "bakery",
+                       "price":  12000,
+                       "description":  {
+                                           "ru":  "Мягкий американский донат с шоколадной или ягодной глазурью.",
+                                           "uz":  "Shokoladli yoki rezavorli glazurli yumshoq ponchik."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/4i5cnx1587672171.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_muffin",
+                       "name":  {
+                                    "ru":  "Яблочный маффин / пирог",
+                                    "uz":  "Olma maffini / pirog"
+                                },
+                       "categoryId":  "bakery",
+                       "price":  14000,
+                       "description":  {
+                                           "ru":  "Тёплый домашний кекс с кусочками яблока и корицей.",
+                                           "uz":  "Olma bo\u0027laklari va dolchinli issiq uy keksi."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/c0gmo31766594751.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_pancakes",
+                       "name":  {
+                                    "ru":  "Панкейки с шоколадом (3 шт.)",
+                                    "uz":  "Shokoladli pankeyklar (3 dona)"
+                                },
+                       "categoryId":  "bakery",
+                       "price":  18000,
+                       "description":  {
+                                           "ru":  "Три пышных панкейка с шоколадным топпингом.",
+                                           "uz":  "Shokoladli topping bilan uchta yumshoq pankeyk."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.themealdb.com/images/media/meals/rwuyqx1511383174.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_cola",
+                       "name":  {
+                                    "ru":  "Coca-Cola 0.5 л",
+                                    "uz":  "Coca-Cola 0.5 l"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  9000,
+                       "description":  {
+                                           "ru":  "Охлаждённая газированная Coca-Cola 0.5 л.",
+                                           "uz":  "Muzdek gazlangan Coca-Cola 0.5 l."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/utypqq1441554367.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_pepsi",
+                       "name":  {
+                                    "ru":  "Pepsi 0.5 л",
+                                    "uz":  "Pepsi 0.5 l"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  9000,
+                       "description":  {
+                                           "ru":  "Охлаждённый газированный напиток Pepsi 0.5 л.",
+                                           "uz":  "Muzdek gazlangan Pepsi 0.5 l."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/qvrrvu1472667494.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_fanta",
+                       "name":  {
+                                    "ru":  "Fanta Апельсин 0.5 л",
+                                    "uz":  "Fanta Apelsin 0.5 l"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  9000,
+                       "description":  {
+                                           "ru":  "Освежающая апельсиновая Fanta 0.5 л.",
+                                           "uz":  "Tetiklashtiruvchi apelsinli Fanta 0.5 l."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/ytsxxw1441167732.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_sprite",
+                       "name":  {
+                                    "ru":  "Sprite 0.5 л",
+                                    "uz":  "Sprite 0.5 l"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  9000,
+                       "description":  {
+                                           "ru":  "Освежающий лимонно-лаймовый напиток Sprite 0.5 л.",
+                                           "uz":  "Limon-laymli muzdek Sprite 0.5 l."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/b3n0ge1503565473.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_mojito",
+                       "name":  {
+                                    "ru":  "Мохито классический (0.4 л)",
+                                    "uz":  "Klassik moxito (0.4 l)"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  16000,
+                       "description":  {
+                                           "ru":  "Свежая мята, лайм, лёд и газированная вода.",
+                                           "uz":  "Yangi yalpiz, laym, muz va gazli suv."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/squyyq1439907312.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_mojito_berry",
+                       "name":  {
+                                    "ru":  "Мохито клубничный (0.4 л)",
+                                    "uz":  "Qulupnayli moxito (0.4 l)"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  18000,
+                       "description":  {
+                                           "ru":  "Спелая клубника, мята, лайм и колотый лёд.",
+                                           "uz":  "Pishgan qulupnay, yalpiz, laym va maydalangan muz."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/spvvxp1468924425.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_lemonade_berry",
+                       "name":  {
+                                    "ru":  "Лимонад ягодный (0.5 л)",
+                                    "uz":  "Rezavorli limonad (0.5 l)"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  17000,
+                       "description":  {
+                                           "ru":  "Домашний лимонад из малины, клубники и лимона.",
+                                           "uz":  "Malina, qulupnay va limondan tayyorlangan uy limonadi."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/zk74k21593351065.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_orange_juice",
+                       "name":  {
+                                    "ru":  "Апельсиновый сок (0.3 л)",
+                                    "uz":  "Apelsin sharbati (0.3 l)"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  18000,
+                       "description":  {
+                                           "ru":  "Свежий сок из спелых апельсинов со льдом.",
+                                           "uz":  "Muzdek yangi siqilgan apelsin sharbati."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/su1olx1582473812.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_icetea",
+                       "name":  {
+                                    "ru":  "Холодный чай с лимоном (0.5 л)",
+                                    "uz":  "Limonli muzdek choy (0.5 l)"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  10000,
+                       "description":  {
+                                           "ru":  "Освежающий чёрный холодный чай с лимоном и мятой.",
+                                           "uz":  "Limon va yalpizli tetiklashtiruvchi muzdek qora choy."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/xrsrpr1441247464.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_water",
+                       "name":  {
+                                    "ru":  "Вода питьевая (0.5 л)",
+                                    "uz":  "Ichimlik suvi (0.5 l)"
+                                },
+                       "categoryId":  "cold_drinks",
+                       "price":  4000,
+                       "description":  {
+                                           "ru":  "Чистая питьевая вода с газом или без газа.",
+                                           "uz":  "Gazli yoki gazsiz toza ichimlik suvi."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/q5z4841582484168.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_icecoffee",
+                       "name":  {
+                                    "ru":  "Айс-кофе со льдом (0.4 л)",
+                                    "uz":  "Muzdek ays-kofe (0.4 l)"
+                                },
+                       "categoryId":  "hot_drinks",
+                       "price":  18000,
+                       "description":  {
+                                           "ru":  "Двойной эспрессо с холодным молоком, карамелью и льдом.",
+                                           "uz":  "Sovuq sut, karamel va muzli ikki hissa espresso."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/ytprxy1454513855.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_cappuccino",
+                       "name":  {
+                                    "ru":  "Капучино (0.3 л)",
+                                    "uz":  "Kapuchino (0.3 l)"
+                                },
+                       "categoryId":  "hot_drinks",
+                       "price":  16000,
+                       "description":  {
+                                           "ru":  "Ароматный эспрессо с нежной молочной пенкой.",
+                                           "uz":  "Mayin sut ko\u0027pikli xushbo\u0027y espresso."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/wquwxs1441247025.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_latte",
+                       "name":  {
+                                    "ru":  "Латте карамельный (0.3 л)",
+                                    "uz":  "Karamelli latte (0.3 l)"
+                                },
+                       "categoryId":  "hot_drinks",
+                       "price":  18000,
+                       "description":  {
+                                           "ru":  "Мягкий кофейный напиток с молоком и карамельным сиропом.",
+                                           "uz":  "Sut va karamel siropli yumshoq qahva."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/b7qzo21493070167.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_milkshake_banana",
+                       "name":  {
+                                    "ru":  "Молочный коктейль «Банан»",
+                                    "uz":  "Bananli sutli kokteyl"
+                                },
+                       "categoryId":  "hot_drinks",
+                       "price":  20000,
+                       "description":  {
+                                           "ru":  "Густой холодный милкшейк со свежим бананом и пломбиром.",
+                                           "uz":  "Yangi banan va muzqaymoqli quyuq sutli kokteyl."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/rtwwsx1472720307.jpg"
+                   },
+                   {
+                       "stock":  50,
+                       "id":  "ff_milkshake_choco",
+                       "name":  {
+                                    "ru":  "Шоколадный милкшейк",
+                                    "uz":  "Shokoladli milksheyk"
+                                },
+                       "categoryId":  "hot_drinks",
+                       "price":  22000,
+                       "description":  {
+                                           "ru":  "Сливочный коктейль с бельгийским шоколадом и мороженым.",
+                                           "uz":  "Belgiya shokoladi va muzqaymoqli qaymoqli kokteyl."
+                                       },
+                       "available":  true,
+                       "image":  "https://www.thecocktaildb.com/images/media/drink/j6q35t1504889399.jpg"
+                   }
+               ],
+    "orders":  {
+
+               },
+    "waiterCalls":  {
+
+                    },
+    "shifts":  {
+
+               },
+    "disabledTables":  {
+
+                       },
+    "missedOrdersCount":  0
 }
