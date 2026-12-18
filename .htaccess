@@ -1,0 +1,13 @@
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block direct access to internal PHP includes
+  RewriteRule ^includes/ - [F,L]
+
+  # Redirect legacy .html links to .php preserving query params (e.g. ?table=1)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*)\.html$ /$1.php [R=301,L,QSA]
+</IfModule>

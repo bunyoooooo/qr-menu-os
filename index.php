@@ -1,18 +1,10 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>QrNfcMenu — Доставка</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-</head>
+<?php
+require_once __DIR__ . '/includes/bootstrap.php';
+render_head('QrNfcMenu — Доставка', [
+    '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />',
+    '<script src="https://telegram.org/js/telegram-web-app.js"></script>'
+]);
+?>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
@@ -72,7 +64,7 @@
             <button type="button" id="detectGeoBtn" class="btn btn-primary btn-sm">📍 Определить моё местоположение (GPS)</button>
           </div>
           <div style="display:flex;gap:8px;margin-bottom:8px;">
-            <input id="geoSearchInput" class="input" type="text" placeholder="Поиск улицы или ориентира..." style="min-width:0;" />
+            <input id="geoSearchInput" class="input" type="text" placeholder="Поиск улицы или ориентира..." />
             <button type="button" id="geoSearchBtn" class="btn btn-secondary btn-sm" style="white-space:nowrap;">Найти</button>
           </div>
           <div id="deliveryMap" class="map-box"></div>

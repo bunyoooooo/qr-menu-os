@@ -1,17 +1,9 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QrNfcMenu — Telegram</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-</head>
+<?php
+require_once __DIR__ . '/includes/bootstrap.php';
+render_head('QrNfcMenu — Telegram', [
+    '<script src="https://telegram.org/js/telegram-web-app.js"></script>'
+]);
+?>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
@@ -50,7 +42,7 @@
       <article class="panel-card" style="margin:0;">
         <h3 style="margin-top:0;">🛵 Доставка на дом</h3>
         <p class="muted" style="font-size:0.9rem;margin-top:0;">Закажите блюда с доставкой по адресу и геолокации.</p>
-        <a id="tgDeliveryLink" href="delivery.html" class="btn btn-secondary" style="width:100%;">Открыть доставку</a>
+        <a id="tgDeliveryLink" href="delivery.php" class="btn btn-secondary" style="width:100%;">Открыть доставку</a>
       </article>
     </div>
   </main>
@@ -85,10 +77,10 @@
 
       const tgSuffix = tgUser && tgUser.id ? ('&tg_id=' + encodeURIComponent(tgUser.id)) : '';
       document.getElementById('tgOpenTableBtn').onclick = function () {
-        window.location.href = 'table.html?table=' + encodeURIComponent(sel.value) + tgSuffix;
+        window.location.href = 'table.php?table=' + encodeURIComponent(sel.value) + tgSuffix;
       };
       if (tgUser && tgUser.id) {
-        document.getElementById('tgDeliveryLink').href = 'delivery.html?tg_id=' + encodeURIComponent(tgUser.id);
+        document.getElementById('tgDeliveryLink').href = 'delivery.php?tg_id=' + encodeURIComponent(tgUser.id);
       }
     })();
   </script>

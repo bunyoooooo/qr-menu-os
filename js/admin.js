@@ -482,16 +482,16 @@
       return rawUrl + (rawUrl.indexOf('?') >= 0 ? '&' : '?') + 'sync=' + encodeURIComponent(syncInfo.syncUrl);
     }
     const mainLinks = [
-      { title: 'Портал (все страницы)', url: withSync(base + 'portal.html') },
-      { title: '1. Клиент (доставка на дом)', url: withSync(base + 'delivery.html') },
-      { title: '2. Telegram Mini App', url: withSync(base + 'tg-menu.html') },
-      { title: '3. Кассир', url: withSync(base + 'cashier.html') },
-      { title: '4. Админ-панель', url: withSync(base + 'admin.html') }
+      { title: 'Портал (все страницы)', url: withSync(base + 'portal.php') },
+      { title: '1. Клиент (доставка на дом)', url: withSync(base + 'delivery.php') },
+      { title: '2. Telegram Mini App', url: withSync(base + 'tg-menu.php') },
+      { title: '3. Кассир', url: withSync(base + 'cashier.php') },
+      { title: '4. Админ-панель', url: withSync(base + 'admin.php') }
     ];
 
     let tablesHtml = '';
     for (let i = 1; i <= count; i++) {
-      const url = withSync(base + 'table.html?table=' + i);
+      const url = withSync(base + 'table.php?table=' + i);
       tablesHtml +=
         '<div class="qr-card">' +
         '<strong>Столик №' + i + '</strong>' +

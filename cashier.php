@@ -1,21 +1,12 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>QrNfcMenu — Касса</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-<body class="cashier-page">
+<?php
+require_once __DIR__ . '/includes/bootstrap.php';
+render_head('QrNfcMenu — Касса');
+?>
+<body>
   <header class="topbar no-print">
     <div class="container topbar-inner">
       <div class="brand">
-        <img id="brandLogo" class="brand-logo" src="assets/brand-logo.png" alt="qr-menu" />
+        <img id="brandLogo" class="brand-logo" src="assets/brand-logo.png" alt="QrNfcMenu" />
         <div style="min-width:0;">
           <h1 id="cashierPageTitle" class="brand-title">Касса ресторана</h1>
           <div id="brandName" class="brand-sub"></div>
@@ -25,7 +16,7 @@
         <span id="syncBadge" class="pill"></span>
         <button type="button" id="tgReportBtn" class="btn btn-secondary btn-sm hidden">📊 Отчёт в Telegram</button>
         <button type="button" id="soundToggleBtn" class="btn btn-secondary btn-sm"></button>
-        <a href="portal.html" class="btn btn-secondary btn-sm">Ссылки</a>
+        <a href="portal.php" class="btn btn-secondary btn-sm">Ссылки</a>
         <div id="langSwitch"></div>
       </div>
     </div>

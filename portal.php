@@ -1,16 +1,7 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>QrNfcMenu — Портал</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
+<?php
+require_once __DIR__ . '/includes/bootstrap.php';
+render_head('QrNfcMenu — Портал');
+?>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
@@ -40,7 +31,7 @@
         <span class="pill pill-accent" style="align-self:start;">Страница 1</span>
         <h3 style="margin:0;">🛵 Доставка на дом</h3>
         <p class="muted" style="margin:0;font-size:0.9rem;flex:1;">Меню для клиентов из дома: корзина, геолокация в 1 клик, телефон и адрес.</p>
-        <a href="delivery.html" class="btn btn-primary">Открыть доставку</a>
+        <a href="delivery.php" class="btn btn-primary">Открыть доставку</a>
       </article>
 
       <article class="panel-card" style="margin:0;display:flex;flex-direction:column;gap:10px;">
@@ -57,14 +48,14 @@
         <span class="pill pill-info" style="align-self:start;">Страница 3</span>
         <h3 style="margin:0;">🧾 Касса ресторана</h3>
         <p class="muted" style="margin:0;font-size:0.9rem;flex:1;">Заказы зала и доставки, вызовы официанта, передача на кухню и отметка «Готов».</p>
-        <a href="cashier.html" class="btn btn-primary">Открыть кассу</a>
+        <a href="cashier.php" class="btn btn-primary">Открыть кассу</a>
       </article>
 
       <article class="panel-card" style="margin:0;display:flex;flex-direction:column;gap:10px;">
         <span class="pill pill-success" style="align-self:start;">Страница 4</span>
         <h3 style="margin:0;">⚙️ Админ-панель</h3>
         <p class="muted" style="margin:0;font-size:0.9rem;flex:1;">Управление меню, ценами, логотипом, QR/NFC, паролем и Telegram-ботом руководителя. Пароль по умолчанию: <code>admin1234</code>.</p>
-        <a href="admin.html" class="btn btn-primary">Открыть админку</a>
+        <a href="admin.php" class="btn btn-primary">Открыть админку</a>
       </article>
     </div>
   </main>
@@ -88,7 +79,7 @@
         sel.appendChild(opt);
       }
       document.getElementById('portalOpenTableBtn').onclick = function () {
-        window.location.href = 'table.html?table=' + encodeURIComponent(sel.value);
+        window.location.href = 'table.php?table=' + encodeURIComponent(sel.value);
       };
     })();
   </script>

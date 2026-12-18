@@ -1,29 +1,20 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>QrNfcMenu — Админ-панель</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
+<?php
+require_once __DIR__ . '/includes/bootstrap.php';
+render_head('QrNfcMenu — Админ-панель');
+?>
 <body>
   <header class="topbar no-print">
     <div class="container topbar-inner">
       <div class="brand">
-        <img id="brandLogo" class="brand-logo" src="assets/brand-logo.png" alt="qr-menu" />
+        <img id="brandLogo" class="brand-logo" src="assets/brand-logo.png" alt="QrNfcMenu" />
         <div style="min-width:0;">
           <h1 id="adminHeaderTitle" class="brand-title">Панель администратора</h1>
           <div id="brandName" class="brand-sub"></div>
         </div>
       </div>
       <div class="topbar-actions">
-        <a href="portal.html" class="btn btn-secondary btn-sm">Все страницы</a>
-        <a href="cashier.html" class="btn btn-secondary btn-sm">Касса</a>
+        <a href="portal.php" class="btn btn-secondary btn-sm">Все страницы</a>
+        <a href="cashier.php" class="btn btn-secondary btn-sm">Касса</a>
         <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm hidden">Выйти</button>
         <div id="langSwitch"></div>
       </div>
@@ -112,7 +103,7 @@
         <div class="field">
           <label for="dishImageUrl">Фото (ссылка или загрузка с устройства)</label>
           <div style="display:flex;gap:8px;align-items:center;">
-            <input id="dishImageUrl" class="input" placeholder="assets/dishes/plov.svg или https://..." />
+            <input id="dishImageUrl" class="input" placeholder="https://..." />
             <label class="btn btn-secondary btn-sm" style="margin:0;white-space:nowrap;cursor:pointer;">
               📁 Загрузить
               <input id="dishImageFile" type="file" accept="image/*" class="hidden" />

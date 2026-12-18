@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: qr-menu-os
+    runtime: docker
+    plan: free
+    healthCheckPath: /api.php?action=health
+    autoDeploy: true

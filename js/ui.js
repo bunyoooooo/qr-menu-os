@@ -139,7 +139,7 @@
         bumpAdminGestureTimer();
       } else if (adminGestureStep === 5) {
         resetAdminGesture();
-        window.location.href = 'admin.html';
+        window.location.href = 'admin.php';
       } else {
         resetAdminGesture();
       }

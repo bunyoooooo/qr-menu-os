@@ -822,13 +822,31 @@
     }
   }
 
+  async function phpApiPost(body) {
+    try {
+      const res = await fetch('api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) return false;
+      const json = await res.json();
+      return Boolean(json && json.ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
   async function saveSection(section, value) {
     const nextDb = getDb();
     nextDb[section] = value;
     nextDb.updatedAt = Date.now();
 
     if (usingModularSdk && fbMod) {
-      await fbMod.writeSection(section, value);
+      let savedViaPhp = await phpApiPost({ action: 'saveSection', section: section, payload: value });
+      if (!savedViaPhp) {
+        await fbMod.writeSection(section, value);
+      }
       db = nextDb;
       lastSnapshot = JSON.stringify(db);
       notify();
